@@ -26,15 +26,20 @@ Updated: 2026-12-10
 - Caveat: cycling around 60 C does NOT beat the best constant temperature (90 C). The non-trivial
   question is a constrained one (fixed mean T or energy budget), a target for Bayesian optimization.
 
-## Next
-1. ML barriers: Chemprop (CGR) on an RGD1 subset, ensemble of 5; predict Ea for our 71 reactions,
-   replace class placeholders; check if conclusions survive. Needs atom-mapped reactions (we have
-   them from RDKit templates). Caveat: RGD1 gas phase, uncatalyzed; formose is aqueous, base/Ca2+ catalyzed.
-2. Wet-dry cycling: variable volume (concentration factor) + hydration/dehydration reactions.
-3. BoTorch over waveform (period, amplitude, duty cycle) with fixed mean T: can any wave beat
-   the best constant T under that constraint?
-4. Compare product distributions with Huck group formose CSTR data (github.com/huckgroup/formose-2021).
-5. Full core enumeration (Blokhuis) instead of cycle heuristic.
+## Next (plan agreed 2026-12-10, details and sources in DISCUSSION.md)
+A. Honest model (~1 week):
+   1. Thermodynamic consistency: k_retro = k_aldol / K(T) for each aldol/retro-aldol pair
+      (Ea difference = reaction enthalpy); values from Kua et al. free-energy maps of the core cycle.
+   2. Ensemble over enthalpies and barriers (not only k_ref), GP surrogate + active learning
+      to find the boundary where cycling stops helping.
+   3. Initiation: trace glycolaldehyde impurity in the feed instead of exact zero.
+   4. tau_c ratio (cycling / constant T) as the headline metric; regenerate figures and summary.json.
+B. One-pager + meeting with the supervisor: mechanism, barrier map, chemist questions below.
+C. After B, one of: compare with Huck CSTR data (github.com/huckgroup/formose-2021, needs a simple
+   catalysis/pH model first) or a droplet model after Lu et al. 2023 (does cycling change which
+   droplets win).
+Dropped/deferred: Chemprop on RGD1 (gas phase, <=10 heavy atoms, niche taken by ReactionAtlas),
+waveform BO, wet-dry cycling. Later: core enumeration via arXiv 2511.18883.
 
 ## Open questions for a chemist
 - Catalysis model (OH-, Ca2+): how to put it into rules and rate laws.
