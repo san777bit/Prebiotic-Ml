@@ -2,7 +2,7 @@
 name = "prebiotic-ml"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["rdkit", "networkx>=3.1", "numpy", "scipy", "matplotlib"]
+dependencies = ["rdkit", "networkx>=3.1", "numpy", "scipy", "matplotlib", "scikit-learn"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

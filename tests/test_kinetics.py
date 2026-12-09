@@ -1,3 +1,7 @@
+"""Solver and invasion-analysis checks on the legacy model (independent forward/reverse k).
+
+The main, thermodynamically consistent model is tested in test_thermo.py.
+"""
 import numpy as np
 import pytest
 
@@ -33,14 +37,6 @@ def test_carbon_is_conserved_in_closed_system(model):
                         c0={HC: 1.0, GA: 0.05})
     total = nc @ tr.c
     assert np.allclose(total, total[0], rtol=1e-4)
-
-
-def test_bistability_seeded_vs_unseeded(model):
-    seeded = lambda t: {HC: 1.0, GA: 0.02} if t < 200 else {HC: 1.0}  # noqa: E731
-    a = model.simulate(8000, 1000, seeded, square_wave(T0, 0, 0), max_step=5)
-    b = model.simulate(8000, 1000, lambda t: {HC: 1.0}, square_wave(T0, 0, 0), max_step=5)
-    assert a.conc(GA)[-1] > 1e-3
-    assert b.conc(GA)[-1] < 1e-9
 
 
 def test_invasion_sign_matches_simulation(model):

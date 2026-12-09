@@ -70,9 +70,9 @@
 
 Предсказание барьеров реакций (уровень 1 нашего плана):
 - Heid, Green, "Machine Learning of Reaction Properties via Learned Representations of the Condensed Graph of Reaction", JCIM 2021 (проверено): https://dspace.mit.edu/handle/1721.1/138895
-- Chemprop: https://github.com/chemprop/chemprop ; статья о Chemprop с бенчмарками барьеров (проверено): https://pmc.ncbi.nlm.nih.gov/articles/PMC9092344 (уточнить, что это именно она, при чтении)
+- (убрано из плана 2026-12-10, см. DISCUSSION.md) Chemprop: https://github.com/chemprop/chemprop ; статья о Chemprop с бенчмарками барьеров (проверено): https://pmc.ncbi.nlm.nih.gov/articles/PMC9092344 (уточнить, что это именно она, при чтении)
 - Учёт конформаций при предсказании барьеров, Digital Discovery 2025 (проверено): https://pubs.rsc.org/en/content/articlehtml/2025/dd/d5dd00240k
-- Датасет RGD1: Zhao ... Savoie, "Comprehensive exploration of graphically defined reaction spaces", Sci. Data 2023, ~177k реакций с переходными состояниями, C/H/O/N до 10 тяжёлых атомов (проверено): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10025260/ ; файлы https://engineering.purdue.edu/savoiegroup/data+code.html
+- (убрано из плана 2026-12-10) Датасет RGD1: Zhao ... Savoie, "Comprehensive exploration of graphically defined reaction spaces", Sci. Data 2023, ~177k реакций с переходными состояниями, C/H/O/N до 10 тяжёлых атомов (проверено): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10025260/ ; файлы https://engineering.purdue.edu/savoiegroup/data+code.html
 
 Межатомные потенциалы (уровень 2, нанореактор):
 - MACE-MP-0, "A foundation model for atomistic materials chemistry" (проверено): https://arxiv.org/abs/2401.00096
