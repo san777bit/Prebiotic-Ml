@@ -1,5 +1,8 @@
 .venv/
 __pycache__/
 .pytest_cache/
-results/
 *.pyc
+# keep figures and summaries, ignore logs and bulky exports
+results/*
+!results/*.png
+!results/summary.json

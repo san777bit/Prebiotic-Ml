@@ -15,16 +15,25 @@ py -3.11 -m venv .venv
 
 ```powershell
 .\.venv\Scripts\python scripts\run_formose.py
+.\.venv\Scripts\python scripts\run_cycling.py
 .\.venv\Scripts\python -m pytest -q
 ```
 
-Outputs go to `results/`: `formose_network.png` and `formose_network.graphml` (opens in Cytoscape / Gephi).
+Outputs go to `results/`: network figure + GraphML (Cytoscape / Gephi), invasion-rate plots,
+ignition (bistability), product distribution, `summary.json`. Current findings: see `STATE.md`.
+
+Main metric: invasion rate lambda, the growth rate of a trace of sugars in a sugar-free CSTR
+(dominant eigenvalue, or Floquet exponent under periodic temperature). lambda > 0 means the
+autocatalytic network beats dilution.
 
 ## Layout
 
 - `src/prebiotic/rules.py`: reaction rules as RDKit reaction SMARTS (aldol, retro-aldol, aldose-ketose isomerization, Cannizzaro)
 - `src/prebiotic/network.py`: breadth-first network generation by generations
 - `src/prebiotic/autocat.py`: autocatalytic cycle detection (cycle enumeration + LP feasibility)
+- `src/prebiotic/kinetics.py`: mass-action CSTR with Arrhenius rates and T(t)
+- `src/prebiotic/invasion.py`: invasion rate, Floquet exponent, fast/slow cycling limits, critical tau
+- `src/prebiotic/metrics.py`: product distribution, entropy, cycle flux
 - `tests/`: sanity checks; key one: the Breslow cycle is found without hints
 - `RESOURCES.md`: reading and video list (chemistry, origin of life, stack)
 - `STATE.md`: current status and next steps
@@ -32,4 +41,4 @@ Outputs go to `results/`: `formose_network.png` and `formose_network.graphml` (o
 ## Known simplifications
 
 Open-chain forms only, no stereochemistry, no enol species, aldehydes only as aldol electrophiles,
-cycle-based autocatalysis check (not full enumeration of Blokhuis cores), no kinetics yet.
+cycle-based autocatalysis check (not full enumeration of Blokhuis cores), rate constants are class-level placeholders.
