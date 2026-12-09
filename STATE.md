@@ -18,48 +18,48 @@ Updated: 2026-12-10
   - `ignition.py`: glycolaldehyde impurity in the feed (spark) + up/down sweeps.
   - Headline metric: tau_c ratio (cycling / constant T at the same mean). GP surrogate (sklearn) with
     straddle active learning.
-- `scripts/run_cycling.py`: 277-566 s, seeds fixed. 19 tests pass (legacy model tests in
+- `scripts/run_cycling.py`: ~290 s, seeds fixed. 19 tests pass (legacy model tests in
   test_kinetics.py, consistent model in test_thermo.py).
 
-## Results (consistent model; barriers and entropies still PLACEHOLDERS, qualitative)
-- tau_c at constant 60 C: 174 min; fast cycling 60+-15 C: 112 min, ratio 0.64.
-  By period (Floquet): 0.64 (P<=60) -> 0.66 (200) -> 0.69 (600) -> 0.72 (2000). Ratio vs amplitude
-  (fast limit): 0.94 / 0.80 / 0.64 / 0.50 / 0.38 for 5 / 10 / 15 / 20 / 25 K.
-- The exact Kua Fig. 10 value mattered: with the earlier assumed +1 kcal/mol, tau_c was 119 and the
-  ratio 0.70. A more endergonic tetrose split (stronger C-C bond) slows the doubling step and makes
-  the network more dependent on cycling.
-- Ensemble, 200 members (Ea +-25 kJ/mol, log k sigma 0.5, group dG sd 1 kcal/mol, entropies):
-  cycling helps in 99.5%, median ratio 0.67 (p5-p95 0.44-0.92).
-  Effect is set mainly by the forward aldol barrier (Spearman -0.82); then g_ket (-0.25), g_cc (+0.22),
-  Ea iso (-0.18); Cannizzaro barrier works against it (+0.17). Entropies matter little (|rho| <= 0.13).
-- GP map (Ea aldol x Ea iso, 20-110 kJ/mol, 52 runs, holdout sign accuracy 15/15): cycling stops
-  helping only for Ea aldol < ~25 kJ/mol with Ea iso < ~55 (2% of the square). Mechanism: Jensen
-  averaging favours the steps with the highest barriers; when the loop barriers are lower than the
-  Cannizzaro sink, cycling helps the sink instead.
-- Correction of the earlier claim: the effect does not rest on the retro-aldol barrier being higher;
-  it rests on the barriers of the bond-forming loop steps being higher than the sink's.
-- Spark test: NO bistability. Up-sweep with impurity 1e-6 or 1e-4 and down-sweep from an ignited state
-  coincide; sugar yield switches on at the linear tau_c (constant between 153 and 192 min, cycling
-  between 98 and 122). The old "ignition / bistability" result was an exact-zero artifact.
-- Selectivity at tau=200: product entropy 2.99 (constant) -> 3.50 bits (cycling), C3-C5 up.
-  Caveat: tau=200 is just above tau_c=174 for constant T, so the comparison mixes "barely alive"
-  with "well alive"; compare at equal distance from threshold before citing.
-- NEGATIVE: constant 100 C (edge of scanned range) gives tau_c 15 min, far below any cycling around
-  60 C. The question only makes sense at a fixed mean T (or energy budget).
-- Legacy inconsistent model gave tau_c 517 -> 343 (ratio 0.66): the qualitative effect survived
-  thermodynamic consistency, the numbers changed.
+## Results (consistent model, literature Ea for aldol and isomerization; qualitative)
+Parameter status: from literature: 7 free energies (Kua 2024), Ea aldol 64 kJ/mol (Delidovich 2009,
+pH 10.4, apparent), k_iso 0.0113 1/min at 60 C and Ea iso 35.4 (Breslow 2015, Ca(OH)2 pH 10).
+Still placeholders: k_aldol, Cannizzaro k and Ea, ketone-electrophile factor, both entropies.
+- tau_c at constant 60 C: 257 min; fast cycling 60+-15 C: 193 min, ratio 0.75.
+  By period (Floquet): 0.75 (P<=20) -> 0.76 (60) -> 0.78 (200) -> 0.81 (600) -> 0.83 (2000). Ratio vs
+  amplitude (fast limit): 0.96 / 0.87 / 0.75 / 0.64 / 0.54 for 5 / 10 / 15 / 20 / 25 K.
+- History of the ratio: 0.66 (inconsistent model) -> 0.70 (consistent, assumed tetrose dG) -> 0.64
+  (Kua Fig. 10) -> 0.75 (literature Ea). The low measured Ea of isomerization (35 instead of 70)
+  weakens the effect: Jensen favours high-barrier steps, and this step is now low-barrier.
+- Ensemble, 200 members around the literature point (Ea +-25 kJ/mol, log k sigma 0.5, group dG sd
+  1 kcal/mol, entropies): cycling helps in 98%, median ratio 0.76 (p5-p95 0.52-0.96). Drivers
+  (Spearman): Ea aldol -0.71, Ea iso -0.32, g_cc +0.30, g_ket -0.27; Cannizzaro +0.15.
+- GP map (Ea aldol x Ea iso, 20-110 kJ/mol, 52 runs, holdout sign 15/15): cycling stops helping only
+  for Ea aldol < ~32 with Ea iso < ~43 kJ/mol (2% of the square). The literature point (64, 35.4)
+  is ~30 kJ/mol away from that boundary along Ea aldol; the pH 7.3 values (109 / 90) are deeper inside.
+- Mechanism: Jensen averaging favours the highest-barrier steps; cycling helps when the loop barriers
+  exceed the sink's (Cannizzaro, still a placeholder: the key remaining unknown).
+- Spark test: no bistability away from the threshold. Up-sweep (impurity 1e-6, 1e-4) and down-sweep
+  coincide except in the bin just below tau_c (constant 240, cycling 192 min), where the down-sweep
+  has not finished decaying in 20000 min (critical slowing down near lambda = 0); not resolved.
+- Selectivity at tau = 2 tau_c (515 min): cycling raises C3-C5 and lowers C6, product entropy
+  3.44 -> 3.32 bits. The entropy sign changed between model versions: not a robust result.
+- NEGATIVE: constant 100 C gives tau_c 44 min, far below any cycling around 60 C. The question only
+  makes sense at a fixed mean T (or energy budget).
 
 ## Next
 B. One-pager (ONEPAGER.md) + meeting with the supervisor: mechanism, GP barrier map, chemist questions.
 C. After B, one of: Huck CSTR data (github.com/huckgroup/formose-2021, needs a catalysis/pH model
    first) or a droplet model after Lu et al. 2023.
-Small leftovers from A: selectivity at equal distance from threshold; fixed-mean-T framing vs energy
-budget; Floquet tau_c resolution ~0.5% (9 bisection steps, P=5 and P=20 give the same bin).
+Small leftovers from A: Cannizzaro kinetics (Martin 1954, Aust. J. Chem., third/fourth order in
+HCHO/OH-; not read) is now the most important placeholder; absolute aldol rate (Delidovich 2009
+original); fixed-mean-T framing vs energy budget; Floquet tau_c resolution ~0.5%.
 Dropped/deferred: Chemprop on RGD1, waveform BO, wet-dry cycling. Later: arXiv 2511.18883.
 
 ## Open questions for a chemist
 - Catalysis model (OH-, Ca2+): how to put it into rules and rate laws.
-- Realistic Ea ranges per class in water (the effect hinges on the aldol barrier: is it above ~25 kJ/mol
-  under formose conditions with OH-/Ca2+?); are branched sugars at our level realistic.
+- Apparent Ea of Cannizzaro under formose conditions (Ca(OH)2, pH 10-12): the effect needs the loop
+  barriers (aldol 64, iso 35) to exceed it on balance. Are branched sugars at our level realistic?
+- Are apparent Ea measured with MgO (Delidovich) and Ca(OH)2 (Breslow) comparable in one model?
 - Association entropy of aldol in water (we use -120 J/(mol K), range -200..-40).
 - Is temperature cycling of +-15 C at minute-scale periods geochemically plausible (hydrothermal, day/night)?

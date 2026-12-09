@@ -1,7 +1,7 @@
 """Experiment: does temperature cycling lower the critical residence time of formose autocatalysis?
 
 Model: thermodynamically consistent kinetics (prebiotic.thermo): k_reverse = k_forward / K(T),
-group free energies fitted to Kua & Tripoli 2024; barriers and entropies are placeholders.
+group free energies fitted to Kua & Tripoli 2024; Ea aldol and isomerization kinetics from experiment; Cannizzaro, k_aldol, entropies placeholders.
 Headline metric: tau_c(cycling) / tau_c(constant T at the same mean), < 1 means cycling helps.
 
 Outputs (results/):
@@ -73,7 +73,7 @@ def main() -> None:
     model = consistent_model(net)
     g_fit, g_res = fit_group_energies()
     summary: dict = {
-        "model": "thermodynamically consistent (k_rev = k_fwd / K(T)), placeholder barriers",
+        "model": "thermodynamically consistent (k_rev = k_fwd / K(T)), literature Ea aldol/iso, placeholder Cannizzaro",
         "species": len(net.species), "reactions_generated": len(net.reactions),
         "reactions_with_reverses": len(model.net.reactions),
         "amplitude_K": amp, "T_mean_K": T0,
@@ -143,7 +143,7 @@ def main() -> None:
     summary["ignition"] = ign
 
     # 3. selectivity in the alive regime
-    tau_alive = 200.0
+    tau_alive = round(2 * tc_const)  # well above both thresholds
     seeded = lambda t: {HC: 1.0, GA: 0.02} if t < 200 else {HC: 1.0}  # noqa: E731
     tr_s = model.simulate(8000, tau_alive, seeded, square_wave(T0, 0, 0), max_step=5)
     tr_c = model.simulate(8000, tau_alive, seeded, square_wave(T0, amp, 60), max_step=2)
@@ -247,7 +247,7 @@ def main() -> None:
     ax.contour(A, B, mu.reshape(61, 61), levels=[0], colors="k")
     P = lo + X * (hi - lo)
     ax.plot(P[:, 0], P[:, 1], "k.", ms=4, label="sampled (active learning)")
-    ax.plot(KineticParams().ea_aldol, KineticParams().ea_iso, "y*", ms=12, label="default")
+    ax.plot(KineticParams().ea_aldol, KineticParams().ea_iso, "y*", ms=12, label="literature Ea (Delidovich, Breslow)")
     ax.set(xlabel="Ea aldol (forward), kJ/mol", ylabel="Ea isomerization (aldose->ketose), kJ/mol",
            title="GP: log10 tau_c ratio (blue: cycling helps)")
     fig.colorbar(im)

@@ -15,7 +15,7 @@ so that
 The three free energies are fitted to Kua & Tripoli 2024 (DFT + implicit water, 298 K, see
 KUA_2024). Enthalpies are not given there; we split dG = dH - T dS with an assumed
 association entropy of the bimolecular aldol step (ds_assoc) and ds_iso = 0. These two
-entropies and the forward barriers are PLACEHOLDERS, sampled in the ensemble.
+entropies are PLACEHOLDERS; forward kinetics partly from experiment (see KineticParams).
 
 Cannizzaro (HCHO -> methanol + formic acid, dG = -19.6 kcal/mol) is kept irreversible.
 """
@@ -80,15 +80,23 @@ class ThermoParams:
 class KineticParams:
     """Forward (bond-forming / downhill) rate constants: k_ref at T_REF and Ea [kJ/mol].
 
-    PLACEHOLDERS of plausible order, as before; the reverse steps are no longer free.
+    Sources (apparent values, i.e. per TOTAL formaldehyde / sugar incl. hydrates, which is what
+    the model tracks; hydration equilibria are folded into them):
+    - ea_aldol 64: apparent Ea of glycolaldehyde consumption with HCHO, pH 10.4 (MgO), 30-70 C,
+      Delidovich et al., Kinet. Catal. 2009, 50, 297 (quoted in Hashidzume 2025 review, original
+      not read). At pH 7.3 the same work gives 109 kJ/mol.
+    - k_iso, ea_iso: glyceraldehyde -> dihydroxyacetone, Ca(OH)2 0.6 mM, pH 10:
+      k = 0.30 h^-1 at 40 C, Ea = 35.4 kJ/mol (0/40/80 C, hydride shift with tunnelling),
+      Cheng, Doubleday, Breslow, PNAS 2015, 112, 4218; k_ref = value at 60 C from that Arrhenius fit.
+    PLACEHOLDERS: k_aldol (no absolute rate found), ketone factor, Cannizzaro k and Ea.
     """
-    k_aldol: float = 0.05  # M^-1 min^-1
-    ea_aldol: float = 60.0
-    ketone_electrophile_factor: float = 0.1  # ketones are weaker electrophiles
-    k_iso: float = 0.05  # min^-1, aldose -> ketose
-    ea_iso: float = 70.0
-    k_cannizzaro: float = 0.002
-    ea_cannizzaro: float = 90.0
+    k_aldol: float = 0.05  # M^-1 min^-1, PLACEHOLDER
+    ea_aldol: float = 64.0
+    ketone_electrophile_factor: float = 0.1  # PLACEHOLDER: ketones are weaker electrophiles
+    k_iso: float = 0.0113  # min^-1 at 60 C, aldose -> ketose
+    ea_iso: float = 35.4
+    k_cannizzaro: float = 0.002  # PLACEHOLDER
+    ea_cannizzaro: float = 90.0  # PLACEHOLDER
 
 
 def species_groups(smiles: str) -> np.ndarray:
