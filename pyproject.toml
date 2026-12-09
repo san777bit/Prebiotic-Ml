@@ -1,0 +1,9 @@
+[project]
+name = "prebiotic-ml"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["rdkit", "networkx>=3.1", "numpy", "scipy", "matplotlib"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
