@@ -3,9 +3,9 @@
 Units: concentration in M, time in minutes, energy in kJ/mol.
 
 Rate constants: k = k_ref * exp(-Ea/R * (1/T - 1/T_ref)) per reaction.
-Class-level k_ref and Ea below are PLACEHOLDERS of plausible order of magnitude,
-not fitted values. They are meant to be replaced by ML-predicted barriers
-(Chemprop on RGD1, see STATE.md) and explored as an ensemble, never trusted as single numbers.
+Class-level k_ref and Ea below are PLACEHOLDERS of plausible order of magnitude.
+`from_classes` treats forward and reverse steps as independent (legacy, thermodynamically
+inconsistent); the main model is `prebiotic.thermo.consistent_model`.
 """
 from __future__ import annotations
 

@@ -70,9 +70,9 @@
 
 Предсказание барьеров реакций (уровень 1 нашего плана):
 - Heid, Green, "Machine Learning of Reaction Properties via Learned Representations of the Condensed Graph of Reaction", JCIM 2021 (проверено): https://dspace.mit.edu/handle/1721.1/138895
-- Chemprop: https://github.com/chemprop/chemprop ; статья о Chemprop с бенчмарками барьеров (проверено): https://pmc.ncbi.nlm.nih.gov/articles/PMC9092344 (уточнить, что это именно она, при чтении)
+- (убрано из плана 2026-12-10, см. DISCUSSION.md) Chemprop: https://github.com/chemprop/chemprop ; статья о Chemprop с бенчмарками барьеров (проверено): https://pmc.ncbi.nlm.nih.gov/articles/PMC9092344 (уточнить, что это именно она, при чтении)
 - Учёт конформаций при предсказании барьеров, Digital Discovery 2025 (проверено): https://pubs.rsc.org/en/content/articlehtml/2025/dd/d5dd00240k
-- Датасет RGD1: Zhao ... Savoie, "Comprehensive exploration of graphically defined reaction spaces", Sci. Data 2023, ~177k реакций с переходными состояниями, C/H/O/N до 10 тяжёлых атомов (проверено): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10025260/ ; файлы https://engineering.purdue.edu/savoiegroup/data+code.html
+- (убрано из плана 2026-12-10) Датасет RGD1: Zhao ... Savoie, "Comprehensive exploration of graphically defined reaction spaces", Sci. Data 2023, ~177k реакций с переходными состояниями, C/H/O/N до 10 тяжёлых атомов (проверено): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10025260/ ; файлы https://engineering.purdue.edu/savoiegroup/data+code.html
 
 Межатомные потенциалы (уровень 2, нанореактор):
 - MACE-MP-0, "A foundation model for atomistic materials chemistry" (проверено): https://arxiv.org/abs/2401.00096
@@ -83,3 +83,12 @@
 Байесовская оптимизация (уровень 3):
 - BoTorch: https://botorch.org (туториалы по многокритериальной оптимизации)
 - Для интуиции: Frazier, "A Tutorial on Bayesian Optimization", arXiv:1807.02811
+
+## 6. Данные для констант модели (поиск 2026-12-10)
+
+- Kua & Tripoli, Exploring the Core Formose Cycle, Life 2024 (проверено, вкл. Fig. 10): https://pmc.ncbi.nlm.nih.gov/articles/PMC11355428/ . DFT-свободные энергии и барьеры ядра цикла, используются в `thermo.py`.
+- Cheng, Doubleday, Breslow, PNAS 2015, глицеральдегид -> DHA при Ca(OH)2, pH 10 (проверено): https://pmc.ncbi.nlm.nih.gov/articles/PMC4394274/ . k = 0.07 / 0.30 / 2.52 ч^-1 при 0 / 40 / 80 C, Ea 35.4 кДж/моль (туннелирование). Используется как k_iso, ea_iso.
+- Hashidzume, The second wave of formose research, BBA Adv. 2025 (проверено): https://pmc.ncbi.nlm.nih.gov/articles/PMC11835704/ . Цитирует Delidovich et al., Kinet. Catal. 2009, 50, 297: кажущиеся Ea расхода GA и глицеральдегида 64 и 69 кДж/моль при pH 10.4 (MgO), 109 и 90 при pH 7.3. Оригинал не прочитан. Используется как ea_aldol. Там же условия опытов: HCHO 0.1-1 M, 40-80 C.
+- Koehler ... Hasse, гидратация формальдегида по ЯМР, 293-393 K, engrXiv 2025, журнальная версия doi:10.1021/acs.iecr.5c01825 (препринт проверен: https://engrxiv.org/preprint/view/5154). Kx = 2429 / 442 / 95 при 293 / 333 / 373 K (0.29 г/г), ΔH гидратации -37.5 кДж/моль. Свободного HCHO при 60 C около 1/500. В модели не отдельно: учтено через кажущиеся константы.
+- Goldberg & Tewari, термодинамика углеводов в воде, J. Phys. Chem. Ref. Data 18 (1989), NIST (не проверено, найден только через поиск): https://srd.nist.gov/jpcrdreprint/1.555831.pdf . Кандидат для экспериментальных ΔG/ΔH изомеризаций сахаров.
+- Не найдено с числами: константа скорости альдоля (абсолютная), кинетика Cannizzaro для HCHO (есть только закон скорости 3-4 порядка, Martin 1954, Aust. J. Chem., doi:10.1071/CH9540335, не прочитано), энтропия альдольной ассоциации в воде (Can. J. Chem. 1978, doi:10.1139/v78-162, доступ закрыт).

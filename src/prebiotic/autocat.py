@@ -13,6 +13,7 @@ If yes, the cycle is autocatalytic: it multiplies itself fed only by food.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from itertools import islice
 
 import networkx as nx
 import numpy as np
@@ -72,10 +73,12 @@ def _is_autocatalytic(net: Network, cycle: list[str], rxn_ids: list[int]):
     return res.x if res.status == 0 else None
 
 
-def find_autocatalytic_cycles(net: Network, max_len: int = 6) -> list[AutocatalyticCycle]:
+def find_autocatalytic_cycles(net: Network, max_len: int = 6,
+                              max_candidates: int | None = None) -> list[AutocatalyticCycle]:
+    """max_candidates bounds the work on large networks; None checks every loop."""
     g = species_graph(net)
     found: dict[frozenset[str], AutocatalyticCycle] = {}
-    for cycle in nx.simple_cycles(g, length_bound=max_len):
+    for cycle in islice(nx.simple_cycles(g, length_bound=max_len), max_candidates):
         key = frozenset(cycle)
         if key in found:
             continue

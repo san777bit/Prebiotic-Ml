@@ -1,0 +1,97 @@
+### API requests for a live demo: VS Code "REST Client" extension, or copy them to Postman.
+### Run from top to bottom: later requests use the token and the id of earlier ones.
+@api = http://localhost:4000/api
+
+### 200: is the API and the database alive?
+GET {{api}}/health
+
+### 201: register (409 when you send it twice)
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{ "name": "Student", "email": "student@example.com", "password": "local-test-123" }
+
+### 400: invalid input, with a message for every field
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{ "name": "", "email": "not-an-email", "password": "123" }
+
+### 401: wrong password
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "student@example.com", "password": "wrong" }
+
+### 200: log in
+# @name login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "student@example.com", "password": "local-test-123" }
+
+### 401: creating without a token
+POST {{api}}/experiments
+Content-Type: application/json
+
+{}
+
+### 201: create an experiment
+# @name created
+POST {{api}}/experiments
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "name": "From the API", "t_mean_c": 60, "amplitude_k": 15, "period_min": 5, "tau_min": 220,
+  "ea_aldol": 64, "ea_iso": 35.4, "ea_cannizzaro": 90 }
+
+### 200: change one field
+PATCH {{api}}/experiments/{{created.response.body.experiment.id}}
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "tau_min": 300 }
+
+### 202: start a simulation (409 when you send it again before it finishes)
+# @name run
+POST {{api}}/experiments/{{created.response.body.experiment.id}}/runs
+Authorization: Bearer {{login.response.body.token}}
+
+### 200: status, and the result when it is done
+GET {{api}}/runs/{{run.response.body.run.id}}
+Authorization: Bearer {{login.response.body.token}}
+
+### 403: somebody else's public experiment
+DELETE {{api}}/experiments/1
+Authorization: Bearer {{login.response.body.token}}
+
+### 204: delete my experiment
+DELETE {{api}}/experiments/{{created.response.body.experiment.id}}
+Authorization: Bearer {{login.response.body.token}}
+
+### 404: it is gone
+GET {{api}}/experiments/{{created.response.body.experiment.id}}
+Authorization: Bearer {{login.response.body.token}}
+
+### 200: atlas of routes
+GET {{api}}/atlas
+
+### 201: build a network (molecule ids come from /atlas)
+# @name network
+POST {{api}}/networks
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "name": "From the API", "description": "", "is_public": false, "food": [9], "seeds": [12],
+  "rules": ["aldol", "retro_aldol", "isomerization"], "generations": 4, "max_carbons": 4 }
+
+### 400: no reactions allowed
+PATCH {{api}}/networks/{{network.response.body.network.id}}
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "rules": [] }
+
+### 204: delete my network
+DELETE {{api}}/networks/{{network.response.body.network.id}}
+Authorization: Bearer {{login.response.body.token}}
