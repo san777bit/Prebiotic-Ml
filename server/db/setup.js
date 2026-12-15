@@ -14,7 +14,8 @@ export async function setupDatabase({ ifEmpty = false } = {}) {
     if (rows[0].existing) return console.log('Database already set up')
   }
   await pool.query(await sql('./schema.sql'))
-  await pool.query(await sql('./seed.sql'))
+  await pool.query(await sql('./seed.sql')) // demo user and the reactor section
+  await pool.query(await sql('./atlas.sql')) // atlas and sample networks
 
   const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env
   if (ADMIN_EMAIL && ADMIN_PASSWORD) {

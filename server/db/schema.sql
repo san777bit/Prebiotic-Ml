@@ -1,4 +1,6 @@
--- Formose Lab schema. Running this file resets the database.
+-- Prebiotic Lab schema. Running this file resets the database.
+DROP TABLE IF EXISTS network_molecules, networks, pathway_sources, sources, step_molecules, pathway_steps,
+  pathways, molecules CASCADE;
 DROP TABLE IF EXISTS runs, experiments, cycle_species, cycles, reaction_species, reactions, species, users CASCADE;
 
 CREATE TABLE users (
@@ -10,7 +12,7 @@ CREATE TABLE users (
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- Reaction network: species and reactions are many-to-many through reaction_species.
+-- Reactor section, the formose network of the study: species and reactions are many-to-many through reaction_species.
 CREATE TABLE species (
   id            SERIAL PRIMARY KEY,
   smiles        TEXT NOT NULL UNIQUE,
@@ -82,3 +84,84 @@ CREATE TABLE runs (
 CREATE INDEX runs_by_experiment ON runs (experiment_id, id DESC);
 -- at most one unfinished run per experiment; a second one is answered with 409
 CREATE UNIQUE INDEX one_active_run ON runs (experiment_id) WHERE status IN ('queued', 'running');
+
+-- Atlas: a route (pathway) has ordered steps, each step has molecules on both sides of its equation.
+CREATE TABLE molecules (
+  id         SERIAL PRIMARY KEY,
+  slug       TEXT NOT NULL UNIQUE,
+  smiles     TEXT NOT NULL UNIQUE,
+  formula    TEXT NOT NULL,
+  name_en    TEXT NOT NULL,
+  name_ru    TEXT NOT NULL,
+  is_starter BOOLEAN NOT NULL DEFAULT FALSE,  -- may be chosen as a starting molecule in the builder
+  geometry   JSONB NOT NULL                   -- 3D: {"atoms": [[element, x, y, z]], "bonds": [[i, j, order]]}
+);
+
+CREATE TABLE pathways (
+  id               SERIAL PRIMARY KEY,
+  slug             TEXT NOT NULL UNIQUE,
+  product_id       INT  NOT NULL REFERENCES molecules(id),
+  title_en         TEXT NOT NULL,
+  title_ru         TEXT NOT NULL,
+  summary_en       TEXT NOT NULL,
+  summary_ru       TEXT NOT NULL,
+  open_question_en TEXT NOT NULL,
+  open_question_ru TEXT NOT NULL,
+  preset           JSONB  -- builder settings that reproduce the route, if the rules cover it
+);
+
+CREATE TABLE pathway_steps (
+  id           SERIAL PRIMARY KEY,
+  pathway_id   INT  NOT NULL REFERENCES pathways(id) ON DELETE CASCADE,
+  position     INT  NOT NULL CHECK (position > 0),
+  condition_en TEXT NOT NULL,
+  condition_ru TEXT NOT NULL,
+  UNIQUE (pathway_id, position)
+);
+
+CREATE TABLE step_molecules (
+  step_id     INT  NOT NULL REFERENCES pathway_steps(id) ON DELETE CASCADE,
+  molecule_id INT  NOT NULL REFERENCES molecules(id),
+  role        TEXT NOT NULL CHECK (role IN ('reactant', 'product')),
+  count       INT  NOT NULL CHECK (count > 0),
+  PRIMARY KEY (step_id, molecule_id, role)
+);
+
+CREATE TABLE sources (
+  id      SERIAL PRIMARY KEY,
+  title   TEXT NOT NULL,
+  authors TEXT NOT NULL,
+  journal TEXT NOT NULL,
+  year    INT  NOT NULL CHECK (year BETWEEN 1800 AND 2100),
+  url     TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE pathway_sources (
+  pathway_id INT NOT NULL REFERENCES pathways(id) ON DELETE CASCADE,
+  source_id  INT NOT NULL REFERENCES sources(id)  ON DELETE CASCADE,
+  PRIMARY KEY (pathway_id, source_id)
+);
+
+-- Builder: networks saved by users. The result always belongs to the current settings:
+-- changing the chemistry rebuilds it in the same request.
+CREATE TABLE networks (
+  id          SERIAL PRIMARY KEY,
+  user_id     INT  NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  name        TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  is_public   BOOLEAN NOT NULL DEFAULT FALSE,
+  rules       JSONB NOT NULL CHECK (jsonb_array_length(rules) > 0),
+  generations INT  NOT NULL CHECK (generations BETWEEN 1 AND 5),
+  max_carbons INT  NOT NULL CHECK (max_carbons BETWEEN 2 AND 6),
+  result      JSONB NOT NULL,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, name)
+);
+
+CREATE TABLE network_molecules (
+  network_id  INT  NOT NULL REFERENCES networks(id)  ON DELETE CASCADE,
+  molecule_id INT  NOT NULL REFERENCES molecules(id),
+  role        TEXT NOT NULL CHECK (role IN ('food', 'seed')),  -- constant supply or only a trace
+  PRIMARY KEY (network_id, molecule_id)                        -- a molecule cannot be both
+);
