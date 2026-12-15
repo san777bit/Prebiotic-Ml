@@ -6,9 +6,11 @@ import helmet from 'helmet'
 import { config, ROOT } from './config.js'
 import { query } from './db.js'
 import { errorHandler, notFound } from './middleware/errors.js'
+import { atlasRouter } from './routes/atlas.js'
 import { authRouter } from './routes/auth.js'
 import { experimentsRouter, runsRouter } from './routes/experiments.js'
 import { networkRouter } from './routes/network.js'
+import { networksRouter } from './routes/networks.js'
 import { usersRouter } from './routes/users.js'
 
 export const app = express()
@@ -23,7 +25,9 @@ app.get('/api/health', async (req, res) => {
   res.json({ status: 'ok' })
 })
 app.use('/api/auth', authRouter)
-app.use('/api/network', networkRouter)
+app.use('/api/atlas', atlasRouter)
+app.use('/api/networks', networksRouter) // networks built by users
+app.use('/api/network', networkRouter) // the formose network of the reactor
 app.use('/api/experiments', experimentsRouter)
 app.use('/api/runs', runsRouter)
 app.use('/api/users', usersRouter)

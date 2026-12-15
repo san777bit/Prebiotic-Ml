@@ -3,13 +3,11 @@ import path from 'node:path'
 import { config, ROOT } from '../config.js'
 import * as runs from '../models/runs.js'
 
-const SCRIPT = path.join(ROOT, 'worker/simulate.py')
-
-/** Starts Python, writes the parameters to stdin as JSON and reads the JSON result from stdout. */
-export function simulate(params) {
+/** Starts a worker script, writes the parameters to stdin as JSON and reads the JSON result from stdout. */
+export function runWorker(script, params, timeout = config.runTimeoutMs) {
   return new Promise((resolve, reject) => {
     // no shell and no user input in the arguments, so there is nothing to inject into
-    const child = spawn(config.python, [SCRIPT], { timeout: config.runTimeoutMs })
+    const child = spawn(config.python, [path.join(ROOT, 'worker', script)], { timeout })
     let stdout = ''
     let stderr = ''
     child.stdout.on('data', (chunk) => (stdout += chunk))
@@ -39,7 +37,7 @@ export function enqueue(runId, params) {
 async function executeRun(runId, params) {
   if (!(await runs.markRunning(runId))) return
   try {
-    await runs.markDone(runId, await simulate(params))
+    await runs.markDone(runId, await runWorker('simulate.py', params))
   } catch (err) {
     console.error(`Run ${runId}:`, err.message)
     await runs.markFailed(runId, err.message)

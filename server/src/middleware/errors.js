@@ -11,6 +11,7 @@ const UNIQUE_VIOLATION = '23505'
 const DUPLICATE_MESSAGES = {
   users_email_key: 'This email is already registered',
   experiments_user_id_name_key: 'You already have an experiment with this name',
+  networks_user_id_name_key: 'You already have a network with this name',
   one_active_run: 'This experiment is already running',
 }
 
