@@ -25,8 +25,8 @@ SIZE_NAME = {2: "diose", 3: "triose", 4: "tetrose", 5: "pentose", 6: "hexose"}
 LINEAR = dict(t_mean_c=60, amplitude_k=15, period_min=60, tau_min=220,
               ea_aldol=64, ea_iso=35.4, ea_cannizzaro=90)
 SAMPLES = [
-    ("Rescued by cycling", "Residence time between the two thresholds: constant 60 C washes out, "
-     "60 +- 15 C survives.", {}),
+    ("Rescued by cycling", "Residence time between the two thresholds: constant 60 °C washes out, "
+     "60 ± 15 °C survives.", {}),
     ("Long residence time", "Both reactors keep their sugars; compare the product mix.",
      dict(tau_min=515)),
     ("Slow day-night like cycle", "Ten-hour period: the benefit shrinks when the cycle is slow.",

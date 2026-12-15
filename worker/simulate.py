@@ -45,24 +45,26 @@ def build_model(p: dict) -> KineticModel:
         ea_aldol=p["ea_aldol"], ea_iso=p["ea_iso"], ea_cannizzaro=p["ea_cannizzaro"]))
 
 
-def tau_c(model: KineticModel, T: float) -> float:
+def tau_c(model: KineticModel, T: float, iters: int = 16) -> float:
     """Critical residence time at constant temperature T [K]; inf if the network never survives."""
-    return critical_tau(model, FEED, lambda t: T, lo=TAU_LIMITS[0], hi=TAU_LIMITS[1], iters=16)
+    return critical_tau(model, FEED, lambda t: T, lo=TAU_LIMITS[0], hi=TAU_LIMITS[1], iters=iters)
 
 
 def equivalent_heating(model: KineticModel, T0: float, target: float, max_dT: float) -> float | None:
-    """Constant extra heating [K] that gives the same tau_c as cycling (bisection)."""
+    """Constant extra heating [K] that gives the same threshold as cycling.
+
+    At the right temperature a trace of sugar neither grows nor decays when tau = target,
+    so we look for the zero of the growth rate by bisection.
+    """
     if not np.isfinite(target):
         return None
+    growth = lambda dT: invasion_rate(model, target, FEED, lambda t: T0 + dT)  # noqa: E731
     lo, hi = -max_dT, max_dT
-    if not tau_c(model, T0 + lo) >= target >= tau_c(model, T0 + hi):
+    if growth(lo) > 0 or growth(hi) < 0:
         return None
-    for _ in range(10):
+    for _ in range(12):
         mid = 0.5 * (lo + hi)
-        if tau_c(model, T0 + mid) > target:
-            lo = mid
-        else:
-            hi = mid
+        lo, hi = (lo, mid) if growth(mid) > 0 else (mid, hi)
     return 0.5 * (lo + hi)
 
 
@@ -119,12 +121,8 @@ def run(p: dict) -> dict:
     temps = np.arange(30, 101, 5)
     amps = np.arange(0, 31, 5)
 
-    # 3. does the chosen reactor sustain the sugars?
-    rate_const = invasion_rate(model, p["tau_min"], FEED, lambda t: T0)
-    rate_cycle = (invasion_rate(model, p["tau_min"], FEED, wave, period) if use_floquet
-                  else invasion_rate(fast, p["tau_min"], FEED, lambda t: T0))
     # when many periods fit into one residence time the averaged model is equivalent and much faster
-    resolve_period = amp > 0 and period >= 20 and period >= p["tau_min"] / 10
+    resolve_period = amp > 0 and period >= 20 and period >= p["tau_min"] / 5
     cycling = (time_course(model, p, wave, period / 8, period) if resolve_period
                else time_course(fast, p, lambda t: T0, p["tau_min"] / 20))
 
@@ -134,18 +132,17 @@ def run(p: dict) -> dict:
         "ratio": num(tc_cycle / tc_const if np.isfinite(tc_const) else None),
         "equivalent_heating_k": num(equivalent_heating(model, T0, tc_cycle, max(amp, 1.0)), 3),
         "method": "floquet" if use_floquet else "fast_limit",
-        "growth_rate_constant": num(rate_const),
-        "growth_rate_cycling": num(rate_cycle),
-        "sustained_constant": bool(rate_const > 0),
-        "sustained_cycling": bool(rate_cycle > 0),
+        # the chosen reactor keeps its sugars when molecules stay longer than the threshold
+        "sustained_constant": bool(p["tau_min"] > tc_const),
+        "sustained_cycling": bool(p["tau_min"] > tc_cycle),
         "growth_vs_tau": [
             {"tau": num(t), "constant": num(invasion_rate(model, t, FEED, lambda _: T0)),
              "fast_cycling": num(invasion_rate(fast, t, FEED, lambda _: T0))} for t in taus],
         "tau_c_vs_temperature": [
-            {"t_c": int(t), "tau_c": num(tau_c(model, t + KELVIN))} for t in temps],
+            {"t_c": int(t), "tau_c": num(tau_c(model, t + KELVIN, iters=12))} for t in temps],
         "ratio_vs_amplitude": [
             {"amplitude": int(a), "ratio": num(
-                tau_c(averaged_model(model, square_wave(T0, a, 1.0), 1.0), T0) / tc_const
+                tau_c(averaged_model(model, square_wave(T0, a, 1.0), 1.0), T0, iters=12) / tc_const
                 if np.isfinite(tc_const) else None)} for a in amps],
         "constant": time_course(model, p, lambda t: T0, p["tau_min"] / 20),
         "cycling": cycling,
