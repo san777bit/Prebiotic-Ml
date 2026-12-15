@@ -39,7 +39,7 @@ function ExperimentForm({ initial, id }) {
       const { experiment } = await api(id ? `/experiments/${id}` : '/experiments', {
         method: id ? 'PATCH' : 'POST', body: values,
       })
-      navigate(`/experiments/${experiment.id}`)
+      navigate(`/reactor/${experiment.id}`)
     } catch (err) {
       setError(err)
       setBusy(false)

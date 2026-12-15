@@ -7,7 +7,7 @@ export function NotFoundPage() {
     <section className="page narrow">
       <h1>{t('notFoundTitle')}</h1>
       <p>{t('notFoundText')}</p>
-      <Link className="button" to="/experiments">{t('openExperiments')}</Link>
+      <Link className="button" to="/atlas">{t('openAtlas')}</Link>
     </section>
   )
 }

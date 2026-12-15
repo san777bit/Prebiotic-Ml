@@ -65,7 +65,7 @@ function Experiment({ experiment, canEdit }) {
   async function remove() {
     try {
       await api(`/experiments/${experiment.id}`, { method: 'DELETE' })
-      navigate('/experiments?scope=mine')
+      navigate('/reactor?scope=mine')
     } catch (err) {
       setDeleting(false)
       setError(err)

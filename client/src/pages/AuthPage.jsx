@@ -13,7 +13,7 @@ export function AuthPage({ action }) {
   const [busy, setBusy] = useState(false)
   const isNew = action === 'register'
 
-  if (user) return <Navigate to={location.state?.from ?? '/experiments'} replace />
+  if (user) return <Navigate to={location.state?.from ?? '/networks?scope=mine'} replace />
 
   async function submit(event) {
     event.preventDefault()

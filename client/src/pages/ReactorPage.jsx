@@ -4,7 +4,7 @@ import { useAuth } from '../lib/auth.jsx'
 import { useI18n } from '../lib/i18n.jsx'
 import { useApi } from '../lib/useApi.js'
 
-export function ExperimentsPage() {
+export function ReactorPage() {
   const { t } = useI18n()
   const { user } = useAuth()
   const [params, setParams] = useSearchParams()
@@ -16,10 +16,11 @@ export function ExperimentsPage() {
   return (
     <section className="page">
       <div className="title-row">
-        <h1>{t('experiments')}</h1>
-        <Link className="button" to="/experiments/new">{t('newExperiment')}</Link>
+        <h1>{t('reactorTitle')}</h1>
+        <Link className="button" to="/reactor/new">{t('newExperiment')}</Link>
       </div>
       <p className="lead">{t('experimentsLead')}</p>
+      <p><Link to="/reactor/network">{t('seeFormose')}</Link></p>
       {scopes.length > 1 && (
         <div className="chips" role="group" aria-label={t('show')}>
           {scopes.map((s) => (
@@ -49,7 +50,7 @@ function List({ experiments }) {
           {experiments.map((e) => (
             <tr key={e.id}>
               <td>
-                <Link to={`/experiments/${e.id}`}>{e.name}</Link>
+                <Link to={`/reactor/${e.id}`}>{e.name}</Link>
                 <small>{e.author}{!e.is_public && `, ${t('private')}`}</small>
               </td>
               <td>{number(e.t_mean_c)} ± {number(e.amplitude_k)} °C</td>

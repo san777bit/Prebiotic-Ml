@@ -1,5 +1,9 @@
+import { chemistryTexts } from './textsChemistry.js'
+
 /** All interface texts: key -> [English, Russian]. Used through t('key') from i18n.jsx. */
 export const texts = {
+  ...chemistryTexts,
+
   // general
   loading: ['Loading…', 'Загрузка…'],
   retry: ['Try again', 'Повторить'],
@@ -23,8 +27,9 @@ export const texts = {
 
   // navigation and accounts
   navigation: ['Main navigation', 'Основная навигация'],
-  network: ['Network', 'Сеть'],
   experiments: ['Experiments', 'Эксперименты'],
+  darkTheme: ['Dark', 'Тёмная'],
+  lightTheme: ['Light', 'Светлая'],
   research: ['Research', 'Исследование'],
   admin: ['Users', 'Пользователи'],
   login: ['Log in', 'Войти'],
@@ -35,34 +40,6 @@ export const texts = {
   passwordHint: ['At least 8 characters.', 'Не короче 8 символов.'],
   haveAccount: ['Already have an account?', 'Уже есть аккаунт?'],
   noAccount: ['No account yet?', 'Ещё нет аккаунта?'],
-
-  // home
-  heroTitle: ['How could sugars keep themselves going before life existed?', 'Как сахара могли поддерживать сами себя до появления жизни?'],
-  heroText: [
-    'In the formose reaction, formaldehyde turns into sugars, and the sugars help to make more sugars. Formose Lab simulates this network in a flow reactor and asks whether swings between hot and cold help it survive.',
-    'В формозной реакции формальдегид превращается в сахара, а сахара помогают делать новые сахара. Formose Lab моделирует эту сеть в проточном реакторе и проверяет, помогают ли ей выжить перепады температуры.',
-  ],
-  openExperiments: ['Open experiments', 'Открыть эксперименты'],
-  readResearch: ['Read the research', 'Читать исследование'],
-  heroCaption: [
-    'The highlighted loop is the Breslow cycle: one glycolaldehyde goes in, two come out. The program found it without being told. Select any molecule to see its links.',
-    'Подсвечен цикл Бреслоу: входит одна молекула гликольальдегида, выходят две. Программа нашла его без подсказок. Нажмите на молекулу, чтобы увидеть её связи.',
-  ],
-  story1Title: ['A race against dilution', 'Гонка с разбавлением'],
-  story1: [
-    'Fresh formaldehyde flows in and everything flows out. Sugars survive only if they multiply faster than they are washed away. The shortest residence time that still allows this is the threshold τc.',
-    'Свежий формальдегид втекает, всё остальное вытекает. Сахара выживают, только если размножаются быстрее, чем их вымывает. Наименьшее время пребывания, при котором это ещё возможно, называется порогом τc.',
-  ],
-  story2Title: ['What temperature swings do', 'Что делают перепады'],
-  story2: [
-    'Reactions speed up more in the hot half than they slow down in the cold half. At 60 ± 15 °C the threshold falls from 257 to about 195 minutes, so a reactor between the two survives only with swings.',
-    'В горячей половине реакции ускоряются сильнее, чем замедляются в холодной. При 60 ± 15 °C порог падает с 257 примерно до 195 минут, и реактор между этими значениями выживает только с перепадами.',
-  ],
-  story3Title: ['What we did not find', 'Чего мы не нашли'],
-  story3: [
-    'The swings do nothing special to self-replication. Constant heating by about 5 degrees lowers the threshold just as much. Every experiment here reports this equivalent heating.',
-    'Ничего особенного с самовоспроизведением перепады не делают. Постоянный нагрев примерно на 5 градусов снижает порог так же. Каждый эксперимент здесь показывает этот эквивалентный нагрев.',
-  ],
 
   // network
   networkTitle: ['The formose network', 'Формозная сеть'],
@@ -212,7 +189,7 @@ export const texts = {
 
   // users
   users: ['Users', 'Пользователи'],
-  usersLead: ['Deleting a user also deletes their experiments and runs.', 'Вместе с пользователем удаляются его эксперименты и запуски.'],
+  usersLead: ['Deleting a user also deletes their networks, experiments and runs.', 'Вместе с пользователем удаляются его сети, эксперименты и запуски.'],
   since: ['Registered', 'Регистрация'],
   role: ['Role', 'Роль'],
   role_user: ['User', 'Пользователь'],

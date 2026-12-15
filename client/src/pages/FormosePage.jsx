@@ -6,7 +6,7 @@ import { useAuth } from '../lib/auth.jsx'
 import { useI18n } from '../lib/i18n.jsx'
 import { useApi } from '../lib/useApi.js'
 
-export function NetworkPage() {
+export function FormosePage() {
   const { t } = useI18n()
   const { user } = useAuth()
   const { data, error, loading, reload } = useApi('/network')
