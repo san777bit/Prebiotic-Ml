@@ -4,6 +4,8 @@
 published routes from simple gases to sugars, amino acids and the parts of RNA, a builder that grows your own
 reaction network, and a kinetic model with a tested research question.
 
+**Live: https://prebiotic-lab.onrender.com** (free hosting: the first visit after a pause takes about a minute)
+
 ![Home page with a 3D model of ribose](docs/screenshots/home.png)
 
 ## Who it is for, and what it does

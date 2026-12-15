@@ -24,7 +24,7 @@ Updated: 2026-12-15
 - Web app "Prebiotic Lab" (2026-12-15, branch `web-app`): React client, Express API, PostgreSQL, Python workers as child
   processes. Sections: atlas (8 routes, 45 molecules, papers), network builder (17 rules in `src/prebiotic/builder.py`:
   sugars, amino acids, adenine, pyrimidines), formose reactor (the kinetic model), research page. 3D with three.js,
-  light/dark, EN/RU. 23 API tests, 28 Python tests. Not deployed yet (`Dockerfile`, `render.yaml`).
+  light/dark, EN/RU. 23 API tests, 28 Python tests. Live on Render + Neon (free plans): https://prebiotic-lab.onrender.com, deployed from `main`.
   - Reactor: one run takes 5-20 s. Besides tau_c it reports the equivalent constant heating: 5.16 K for fast +-15 C swings
     at 60 C, 4.9 K at P=60, so cycling acts like mild heating (the effect is not specific to autocatalysis).
   - Builder: possibility only, no rates or yields. Atlas texts give no numbers; the abstracts were not checked, and the
