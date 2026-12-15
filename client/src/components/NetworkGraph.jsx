@@ -79,7 +79,7 @@ export function NetworkGraph({ network, cycle = [], concentrations, selectedId, 
     <div className="vessel">
       <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="group" aria-label={t('networkAria')}>
         <defs>
-          {[['arrow', '#5f8580'], ['arrow-hot', '#ffd166']].map(([id, color]) => (
+          {[['arrow', 'var(--edge)'], ['arrow-hot', 'var(--hot)']].map(([id, color]) => (
             <marker key={id} id={id} viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7"
               markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 8,4 0,8Z" fill={color} /></marker>
           ))}
@@ -110,7 +110,7 @@ export function NetworkGraph({ network, cycle = [], concentrations, selectedId, 
               onSelect?.(n.id)
             }}>
             <circle r="24" fill="transparent" />
-            <circle r={radius(n)} fill={n.kind === 'food' ? '#fff' : LENGTH_COLORS[`C${n.carbons}`]}
+            <circle r={radius(n)} fill={n.kind === 'food' ? 'var(--paper)' : LENGTH_COLORS[`C${n.carbons}`]}
               className={selectedId === n.id ? 'selected' : ''} />
             {(focus === n.id || inCycle.has(n.id) || (!n.name.includes('branched') && !cycle.length)) && (
               <text y={radius(n) + 15} className={focus === n.id ? 'strong' : ''}>

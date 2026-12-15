@@ -5,12 +5,12 @@ import {
 import { LENGTH_COLORS, LENGTHS } from '../lib/chemistry.js'
 import { useI18n } from '../lib/i18n.jsx'
 
-const AXIS = { stroke: '#b9c9c6', tick: { fill: '#4b6461', fontSize: 12 }, tickLine: false }
-const GRID = <CartesianGrid stroke="#e3ebe9" vertical={false} />
-const TOOLTIP = { contentStyle: { borderRadius: 6, border: '1px solid #c8d5d2', fontSize: 13 } }
+const AXIS = { stroke: 'var(--line)', tick: { fill: 'var(--ink-soft)', fontSize: 12 }, tickLine: false }
+const GRID = <CartesianGrid stroke="var(--line-soft)" vertical={false} />
+const TOOLTIP = { contentStyle: { borderRadius: 6, border: '1px solid var(--line)', background: 'var(--paper)', color: 'var(--ink)', fontSize: 13 } }
 const MARGIN = { top: 14, right: 18, bottom: 22, left: 8 }
 
-const xLabel = (value) => ({ value, position: 'insideBottom', offset: -14, fill: '#4b6461', fontSize: 12 })
+const xLabel = (value) => ({ value, position: 'insideBottom', offset: -14, fill: 'var(--ink-soft)', fontSize: 12 })
 
 /** Title, legend, chart and the same numbers as a table for screen readers and copying. */
 export function ChartCard({ title, note, legend, columns, rows, height = 260, children }) {
@@ -70,10 +70,10 @@ export function Lines({ title, note, rows, x, xName, series, logX, logY, ticks, 
           ticks={yTicks} allowDataOverflow={Boolean(yDomain)} tickFormatter={(v) => number(v, digits)} />
         <Tooltip {...TOOLTIP} formatter={(v, name) => [number(v, digits + 1), name]}
           labelFormatter={(v) => `${xName}: ${number(v, 0)}`} />
-        {level && <ReferenceLine y={level.y} stroke="#4b6461"
-          label={{ value: level.label, position: 'insideBottomRight', fill: '#4b6461', fontSize: 12 }} />}
-        {mark && <ReferenceLine x={mark.x} stroke="#122826" strokeDasharray="3 4"
-          label={{ value: mark.label, position: 'insideTopLeft', fill: '#122826', fontSize: 12 }} />}
+        {level && <ReferenceLine y={level.y} stroke="var(--ink-soft)"
+          label={{ value: level.label, position: 'insideBottomRight', fill: 'var(--ink-soft)', fontSize: 12 }} />}
+        {mark && <ReferenceLine x={mark.x} stroke="var(--ink)" strokeDasharray="3 4"
+          label={{ value: mark.label, position: 'insideTopLeft', fill: 'var(--ink)', fontSize: 12 }} />}
         {series.map(({ key, name, color }) => (
           <Line key={key} dataKey={key} name={name} stroke={color} strokeWidth={2}
             dot={rows.length <= 10 ? { r: 4, fill: color, strokeWidth: 0 } : false}
@@ -102,7 +102,7 @@ export function SugarsOverTime({ title, course, yMax }) {
         <Tooltip {...TOOLTIP} formatter={(v, name) => [`${number(v, 3)} ${t('mmol/L')}`, name]}
           labelFormatter={(v) => `${number(v, 0)} ${t('min')}`} />
         {layers.map(({ key, color }) => (
-          <Area key={key} dataKey={key} stackId="sugar" stroke="#fff" strokeWidth={1} fill={color}
+          <Area key={key} dataKey={key} stackId="sugar" stroke="var(--paper)" strokeWidth={1} fill={color}
             fillOpacity={1} isAnimationActive={false} />
         ))}
       </AreaChart>
@@ -120,8 +120,8 @@ export function SignedBars({ title, note, rows, xName, colors }) {
         <XAxis {...AXIS} type="number" domain={[-1, 1]} ticks={[-1, -0.5, 0, 0.5, 1]}
           tickFormatter={(v) => number(v, 1)} label={xLabel(xName)} />
         <YAxis {...AXIS} type="category" dataKey="name" width={150} />
-        <Tooltip {...TOOLTIP} cursor={{ fill: '#eef3f2' }} formatter={(v) => [number(v, 2), xName]} />
-        <ReferenceLine x={0} stroke="#4b6461" />
+        <Tooltip {...TOOLTIP} cursor={{ fill: 'var(--subtle)' }} formatter={(v) => [number(v, 2), xName]} />
+        <ReferenceLine x={0} stroke="var(--ink-soft)" />
         <Bar dataKey="value" barSize={14} radius={4} isAnimationActive={false}>
           {rows.map((row) => <Cell key={row.name} fill={row.value < 0 ? colors[0] : colors[1]} />)}
         </Bar>

@@ -14,12 +14,12 @@ export function cyclingGain(ea, meanC, amplitude) {
 
 export const LENGTHS = ['C2', 'C3', 'C4', 'C5', 'C6']
 
-/** Formaldehyde solution is colourless and browns as longer sugars form; the scale follows that. */
+/** Values are in styles.css, one set per theme. More carbon means more contrast with the background. */
 export const LENGTH_COLORS = {
-  C1: '#a9bcb9', C2: '#e0a526', C3: '#c27f14', C4: '#9a5a10', C5: '#6f3c10', C6: '#432410',
+  C1: 'var(--c1)', C2: 'var(--c2)', C3: 'var(--c3)', C4: 'var(--c4)', C5: 'var(--c5)', C6: 'var(--c6)',
 }
-export const CONSTANT = '#2a78c2'
-export const CYCLING = '#d1345b'
+export const CONSTANT = 'var(--constant)'
+export const CYCLING = 'var(--cycling)'
 
 export const DEFAULTS = {
   name: '', description: '', is_public: false,
