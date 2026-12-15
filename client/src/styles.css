@@ -51,7 +51,7 @@ a { color: var(--link); text-underline-offset: 0.2em; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 /* frame */
-.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; padding: 0.8rem clamp(1rem, 4vw, 3rem); }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; padding: 0.8rem max(clamp(1rem, 4vw, 2rem), (100% - 1180px) / 2 + 2rem); }
 .brand { display: flex; align-items: center; gap: 0.6rem; font: 900 1.55rem/1 var(--dots); color: var(--ink); text-decoration: none; }
 .top nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
 .top nav a { color: var(--ink); text-decoration: none; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
@@ -60,7 +60,7 @@ a { color: var(--link); text-underline-offset: 0.2em; }
 .account { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.1rem; }
 .user-name { color: var(--ink-soft); max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 main { min-height: 72vh; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.5rem clamp(1rem, 4vw, 3rem); border-top: 1px solid var(--line); color: var(--ink-soft); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.5rem max(clamp(1rem, 4vw, 2rem), (100% - 1180px) / 2 + 2rem); border-top: 1px solid var(--line); color: var(--ink-soft); }
 footer p { margin: 0; }
 .page { max-width: 1180px; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 2rem) 4rem; }
 .page.narrow { max-width: 27rem; }
@@ -72,8 +72,8 @@ footer p { margin: 0; }
 .title-row h1 { margin: 0; overflow-wrap: anywhere; }
 
 /* home */
-.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1rem 2rem; max-width: 1400px; margin: 0 auto; padding: 1rem clamp(1rem, 4vw, 3rem) 2rem; }
-.hero .wordmark { margin: 0 0 1.6rem; font: 900 clamp(3.2rem, 8.4vw, 7.4rem)/0.86 var(--dots); letter-spacing: -0.02em; }
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1rem 2rem; max-width: 1180px; margin: 0 auto; padding: 1rem clamp(1rem, 4vw, 2rem) 2rem; }
+.hero .wordmark { margin: 0 0 1.6rem; font: 900 clamp(3.2rem, 8vw, 6.4rem)/0.86 var(--dots); letter-spacing: -0.02em; }
 .hero h1 { max-width: 22ch; }
 .hero p { font-size: 1.08rem; }
 .hero .molecule { height: min(68vh, 600px); }
